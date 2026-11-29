@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Музыкальный батл на 32 трека. Выбери чемпиона и сравни свою сетку с другом.">
+  <title>Music Battle 32</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317191c'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23d6ff3f' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23d6ff3f' stroke-width='2' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23d6ff3f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%2317191c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="battle.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./"><span>◉</span> MUSIC BATTLE</a><div class="actions"><button id="compare" type="button">Сравнить</button><button class="accent" id="share" type="button">Поделиться</button></div></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">32 ТРЕКА <span>·</span> 5 РАУНДОВ <span>·</span> 1 ЧЕМПИОН</p>
+      <h1>MUSIC<br><em>BATTLE</em><span>.</span></h1>
+      <p class="intro">Слушай пары, выбирай по музыкальному кайфу и доведи свой любимый трек до финала.</p></div>
+      <div class="art" aria-hidden="true"><div class="record"><i></i></div></div>
+    </section>
+    <section class="progress-panel" aria-label="Твой прогресс">
+      <div><small>ТВОЙ ПРОГРЕСС</small><strong id="progress-text" aria-live="polite"></strong></div>
+      <progress id="progress" max="31" value="0" aria-label="Выбрано победителей"></progress>
+      <button id="resume" type="button">Продолжить</button>
+    </section>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <section id="comparison" hidden></section>
+    <section id="tournament" aria-labelledby="bracket-title">
+      <div class="section-head"><div><h2 id="bracket-title">Турнирная сетка</h2><p>Выбирай победителя в каждой паре.</p></div><button id="reset" type="button">Сбросить</button></div>
+      <div id="rounds" class="rounds" aria-label="Раунды"></div>
+      <div id="matches" class="matches"></div>
+      <button id="next" class="accent next" type="button" hidden>Следующий раунд</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>◉ MUSIC BATTLE</span><span>Твой выбор сохраняется в этом браузере.</span></footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button id="close" type="button" aria-label="Закрыть">×</button></div>
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>
